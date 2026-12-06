@@ -6,7 +6,12 @@ import { PeriodSizeMismatchError } from '../errors/PeriodSizeMismatchError.js';
 import { toIncremental } from '../steps/incremental.js';
 import { type SmootherState } from '../steps/smoother.js';
 import { run, skipNull, type Stepper } from '../steps/stepper.js';
-import { type Incremental, type NonEmptyArray, type Result } from '../types.js';
+import {
+	type Incremental,
+	type IndicatorError,
+	type NonEmptyArray,
+	type Result,
+} from '../types.js';
 import * as array from '../utils/array.js';
 import * as number_ from '../utils/number.js';
 import { fromResult } from '../utils/result.js';
@@ -47,7 +52,7 @@ const validatePeriods = (
 	fastPeriod: number,
 	slowPeriod: number,
 	signalPeriod: number,
-): R.Result<{ fastPeriodV: number; signalPeriodV: number; slowPeriodV: number }, Error> =>
+): R.Result<{ fastPeriodV: number; signalPeriodV: number; slowPeriodV: number }, IndicatorError> =>
 	R.all({
 		fastPeriodV: number_.validatePositiveInteger(fastPeriod),
 		slowPeriodV: number_.validatePositiveInteger(slowPeriod),

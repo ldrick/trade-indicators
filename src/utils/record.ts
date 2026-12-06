@@ -2,7 +2,12 @@ import * as Arr from 'effect/Array';
 import * as R from 'effect/Result';
 
 import { UnequalArraySizesError } from '../errors/UnequalArraySizesError.js';
-import { type Candle, type HighLowClose, type NonEmptyHighLowClose } from '../types.js';
+import {
+	type Candle,
+	type HighLowClose,
+	type IndicatorError,
+	type NonEmptyHighLowClose,
+} from '../types.js';
 import * as array from './array.js';
 import * as number_ from './number.js';
 
@@ -12,7 +17,7 @@ import * as number_ from './number.js';
  */
 export const validateFinite = (
 	record: NonEmptyHighLowClose<number>,
-): R.Result<NonEmptyHighLowClose<number>, Error> =>
+): R.Result<NonEmptyHighLowClose<number>, IndicatorError> =>
 	R.all({
 		close: array.validateFinite(record.close),
 		high: array.validateFinite(record.high),
@@ -23,7 +28,9 @@ export const validateFinite = (
  * Validates if all Arrays in Record have the same length.
  * @internal
  */
-export const validateEqualSizes = <A>(record: HighLowClose<A>): R.Result<HighLowClose<A>, Error> =>
+export const validateEqualSizes = <A>(
+	record: HighLowClose<A>,
+): R.Result<HighLowClose<A>, IndicatorError> =>
 	record.high.length === record.low.length && record.low.length === record.close.length
 		? R.succeed(record)
 		: R.fail(new UnequalArraySizesError());
@@ -34,7 +41,7 @@ export const validateEqualSizes = <A>(record: HighLowClose<A>): R.Result<HighLow
  */
 export const validateRequiredSize =
 	(required: number) =>
-	<A>(record: HighLowClose<A>): R.Result<NonEmptyHighLowClose<A>, Error> =>
+	<A>(record: HighLowClose<A>): R.Result<NonEmptyHighLowClose<A>, IndicatorError> =>
 		R.all({
 			close: array.validateRequiredSize(required)(record.close),
 			high: array.validateRequiredSize(required)(record.high),
@@ -45,7 +52,7 @@ export const validateRequiredSize =
  * Validates that all values of a candle are finite Numbers.
  * @internal
  */
-export const validateCandle = (candle: Candle): R.Result<Candle, Error> =>
+export const validateCandle = (candle: Candle): R.Result<Candle, IndicatorError> =>
 	R.all({
 		close: number_.validateFinite(candle.close),
 		high: number_.validateFinite(candle.high),
