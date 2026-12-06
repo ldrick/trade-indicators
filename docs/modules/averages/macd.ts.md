@@ -58,7 +58,7 @@ declare const incrementalMacd: (
 ) => Result<Incremental<number, MACDValue>>
 ```
 
-[Source](https://github.com/ldrick/trade-indicators/blob/main/src/averages/macd.ts#L170)
+[Source](https://github.com/ldrick/trade-indicators/blob/main/src/averages/macd.ts#L175)
 
 Since v0.9.0
 
@@ -102,7 +102,7 @@ declare const macd: (
 ) => Result<MACDReturn>
 ```
 
-[Source](https://github.com/ldrick/trade-indicators/blob/main/src/averages/macd.ts#L123)
+[Source](https://github.com/ldrick/trade-indicators/blob/main/src/averages/macd.ts#L128)
 
 Since v0.3.0
 
@@ -123,7 +123,7 @@ export interface MACDReturn {
 }
 ```
 
-[Source](https://github.com/ldrick/trade-indicators/blob/main/src/averages/macd.ts#L22)
+[Source](https://github.com/ldrick/trade-indicators/blob/main/src/averages/macd.ts#L27)
 
 Since v0.9.0
 
@@ -141,6 +141,6 @@ export interface MACDValue {
 }
 ```
 
-[Source](https://github.com/ldrick/trade-indicators/blob/main/src/averages/macd.ts#L34)
+[Source](https://github.com/ldrick/trade-indicators/blob/main/src/averages/macd.ts#L39)
 
 Since v0.9.0
