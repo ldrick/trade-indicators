@@ -3,11 +3,11 @@ allowBuilds:
     unrs-resolver: false
 minimumReleaseAge: 4320 # 3 days
 overrides:
-    # GHSA: minimatch < 11.0.1 DoS via globparts amplification (eslint/typescript-eslint still pin ^10)
-    minimatch: ^11.0.1
+    # GHSA-c859-jr93-m5j4, GHSA-cf2h-pxjq-68xw: minimatch < 11.0.8 (claude-code-lint still pins ^10)
+    minimatch: ^11.0.8
     # GHSA: katex < 0.18.2 prototype pollution (micromark-extension-math still pins ^0.16)
     katex: ^0.18.2
     # GHSA-ggr8-5vv4-36mx: deepmerge-ts < 8.0.0 stack exhaustion (eslint-plugin-functional still pins ^7)
     eslint-plugin-functional>deepmerge-ts: ^8.0.0
-    # GHSA-3g3m-2fjr-6pw4: glob < 14.0.2 AbortSignal bypass (claude-code-lint still pins ^13)
-    claude-code-lint>glob: ^14.0.3
+    # GHSA: glob < 14.0.6 AbortSignal and ignore pattern bypass (claude-code-lint still pins ^13)
+    claude-code-lint>glob: ^14.0.6
