@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/ldrick/trade-indicators/compare/1.0.0...1.0.1) (2026-12-09)
+
+
+### Build
+
+* raise glob and minimatch overrides to patched versions ([#17](https://github.com/ldrick/trade-indicators/issues/17)) ([1eda9da](https://github.com/ldrick/trade-indicators/commit/1eda9da6c4624127b2d8789e58dcf3b8c8e3d2b8))
+
 ## [1.0.0](https://github.com/ldrick/trade-indicators/compare/0.9.3...1.0.0) (2026-11-18)
 
 
